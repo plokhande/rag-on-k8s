@@ -25,8 +25,9 @@ jobs:
         with:
           enable-cache: true
           python-version: "3.12"
-      - run: uv venv && uv pip install -e ".[dev]"
-      - run: uv run pytest -q -n auto
+      # setup-uv already created and activated .venv for python-version
+      - run: uv pip install -e ".[dev]"
+      - run: uv run --no-sync pytest -q -n auto
 
   image:
     runs-on: ubuntu-latest
